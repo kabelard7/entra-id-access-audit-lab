@@ -27,7 +27,7 @@ The company has no formal process for managing access when people join, change j
 
 | # | Finding | Employee | Status |
 |---|---|---|---|
-| 1 | Former employee still has access | Dana Gram | Fix pending |
+| 1 | Former employee still has access | Dana Gram | Fixed |
 | 2 | Access kept after changing departments | Marcus Spear | Fix pending |
 | 3 | Help desk technician is a Global Administrator | Priya Matthew | Fix pending |
 | 4 | New hires have no accounts | Jordan Ellis, Sofia Martin | Fix pending |
@@ -49,6 +49,17 @@ HR lists Dana as terminated on November 12, 2026. Her account was still enabled,
 ![Dana's account is enabled with one license](screenshots/before/02-dana-account-enabled.png)
 ![Dana is still in the Marketing group](screenshots/before/01-dana-marketing-group.png)
 ![Successful sign-in after Dana's end date](screenshots/before/11-dana-sign-in-log.png)
+
+**Fix:** Disabled the account, revoked active sessions, removed Dana's Marketing group membership and license, then deleted the account. It can be restored for 30 days.
+
+**Proof:** Sign-in and password reset attempts were both blocked. The sign-in log shows error 50057 (account disabled). The audit log records each access change, and Deleted users shows the account was removed.
+
+![Dana's account is disabled with no groups, roles, or licenses](screenshots/after/13-dana-access-removed.png)
+![Dana's sign-in is blocked](screenshots/after/14-dana-sign-in-blocked.png)
+![Dana's password reset is blocked](screenshots/after/15-dana-password-reset-blocked.png)
+![Sign-in log showing error 50057](screenshots/after/16-dana-blocked-sign-in-log.png)
+![Audit log showing the disabled account, revoked sessions, group removal, and license change](screenshots/after/17-dana-full-audit-log.png)
+![Dana's account in Deleted users](screenshots/after/18-dana-deleted.png)
 
 ## Finding 2: Access kept after changing departments
 
@@ -80,4 +91,4 @@ HR shows Jordan (RI513777) and Sofia (RI314718) started on December 22, 2026. Ne
 
 ## Fixes and proof
 
-In progress. This section will show each fix, how it was tested, and the matching audit log entries.
+In progress. Finding 1 is fixed, with the proof shown above. The other findings will be updated the same way.
