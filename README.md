@@ -44,7 +44,7 @@ The groups in scope:
 
 HR lists Dana as terminated on November 12, 2026. Her account was still enabled, licensed, and in the Marketing group. A successful sign-in on December 23, 2026 confirmed the access still worked. The sign-in log is the evidence for this; the account overview screenshot does not show the sign-in.
 
-**Risk:** Orphaned Account. Dana could sabotage the company and/or download sensetive data
+**Risk:** Orphaned account. Dana, or anyone with her password, could still sign in and download or damage sensitive company data after leaving.
 
 ![Dana's account is enabled with one license](screenshots/before/02-dana-account-enabled.png)
 ![Dana is still in the Marketing group](screenshots/before/01-dana-marketing-group.png)
@@ -54,7 +54,7 @@ HR lists Dana as terminated on November 12, 2026. Her account was still enabled,
 
 Marcus moved from Sales to HR. He was added to the HR group but never removed from the Sales group.
 
-**Risk:** Privilege Creep. Marcus has unnecessary access he only needs the access to do his current job ( Least Privilege.) 
+**Risk:** Privilege creep. Marcus no longer needs Sales access. If he misused it, or his account was compromised, Sales data would be exposed. This breaks least privilege. 
 
 ![Marcus is in both the HR and Sales groups](screenshots/before/05-marcus-both-groups.png)
 ![HR group members](screenshots/before/03-marcus-hr-group.png)
@@ -64,7 +64,7 @@ Marcus moved from Sales to HR. He was added to the HR group but never removed fr
 
 Priya's job is to reset passwords for regular staff, but her account had Global Administrator, which can manage all of Entra ID.
 
-**Risk:** Excessive Privilege. Priya can change user roles and permission.
+**Risk:** Excessive privilege. If Priya's account were compromised, an attacker would control the whole tenant and could reset passwords, create new admins, and turn off security settings.
 
 ![Priya has the Global Administrator role](screenshots/before/06-priya-global-admin.png)
 
@@ -72,7 +72,7 @@ Priya's job is to reset passwords for regular staff, but her account had Global 
 
 HR shows Jordan (RI513777) and Sofia (RI314718) started on December 22, 2026. Neither appeared in the Entra ID user list, and sign-in attempts with their usernames failed.
 
-**Risk:** Both new Hires will not be able to productive first day of work 
+**Risk:** New hires can't work on day one. Coworkers may share their logins to help, so the logs would no longer show who really did what. 
 
 ![User list without Jordan or Sofia](screenshots/before/07-all-users.png)
 ![Failed sign-in for Jordan](screenshots/before/08-jordan-no-account.png)
