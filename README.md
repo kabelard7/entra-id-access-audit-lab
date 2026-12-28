@@ -28,7 +28,7 @@ The company has no formal process for managing access when people join, change j
 | # | Finding | Employee | Status |
 |---|---|---|---|
 | 1 | Former employee still has access | Dana Gram | Fixed |
-| 2 | Access kept after changing departments | Marcus Spear | Fix pending |
+| 2 | Access kept after changing departments | Marcus Spear | Fixed |
 | 3 | Help desk technician is a Global Administrator | Priya Matthew | Fix pending |
 | 4 | New hires have no accounts | Jordan Ellis, Sofia Martin | Fix pending |
 
@@ -71,6 +71,16 @@ Marcus moved from Sales to HR. He was added to the HR group but never removed fr
 ![HR group members](screenshots/before/03-marcus-hr-group.png)
 ![Sales group members](screenshots/before/04-marcus-sales-group.png)
 
+**Fix:** Removed Marcus from the Sales group and kept his HR access.
+
+**Proof:** His group list shows only HR, the Sales group no longer includes him, and the audit log records the removal.
+
+**Lab note:** Both groups were assigned during setup to simulate a past transfer, so the audit log shows them added at the same time.
+
+![Marcus is only in the HR group](screenshots/after/19-marcus-hr-only.png)
+![The Sales group no longer includes Marcus](screenshots/after/20-sales-group-after.png)
+![Audit log showing Marcus removed from a group](screenshots/after/21-marcus-audit-log.png)
+
 ## Finding 3: Help desk technician is a Global Administrator
 
 Priya's job is to reset passwords for regular staff, but her account had Global Administrator, which can manage all of Entra ID.
@@ -91,4 +101,4 @@ HR shows Jordan (RI513777) and Sofia (RI314718) started on December 22, 2026. Ne
 
 ## Fixes and proof
 
-In progress. Finding 1 is fixed, with the proof shown above. The other findings will be updated the same way.
+In progress. Findings 1 and 2 are fixed, with the proof shown above. The other findings will be updated the same way.
