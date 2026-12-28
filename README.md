@@ -29,7 +29,7 @@ The company has no formal process for managing access when people join, change j
 |---|---|---|---|
 | 1 | Former employee still has access | Dana Gram | Fixed |
 | 2 | Access kept after changing departments | Marcus Spear | Fixed |
-| 3 | Help desk technician is a Global Administrator | Priya Matthew | Fix pending |
+| 3 | Help desk technician is a Global Administrator | Priya Matthew | Fixed |
 | 4 | New hires have no accounts | Jordan Ellis, Sofia Martin | Fix pending |
 
 The HR roster:
@@ -89,6 +89,15 @@ Priya's job is to reset passwords for regular staff, but her account had Global 
 
 ![Priya has the Global Administrator role](screenshots/before/06-priya-global-admin.png)
 
+**Fix:** Assigned Helpdesk Administrator, then removed Global Administrator. I chose Helpdesk Administrator over User Administrator because Priya only needs to reset passwords, not create users or manage groups.
+
+**Proof:** Signed in as Priya, a password reset worked, but creating a new user was blocked. The audit log records the Global Administrator removal and the password reset.
+
+![Helpdesk Administrator is Priya's only active role](screenshots/after/22-priya-helpdesk-role.png)
+![Priya can reset a regular user's password](screenshots/after/23-priya-password-reset-allowed.png)
+![Create new user is grayed out for Priya](screenshots/after/24-priya-create-user-blocked.png)
+![Audit log showing the role removal and password reset](screenshots/after/25-priya-audit-log.png)
+
 ## Finding 4: New hires have no accounts
 
 HR shows Jordan (RI513777) and Sofia (RI314718) started on December 22, 2026. Neither appeared in the Entra ID user list, and sign-in attempts with their usernames failed.
@@ -101,4 +110,4 @@ HR shows Jordan (RI513777) and Sofia (RI314718) started on December 22, 2026. Ne
 
 ## Fixes and proof
 
-In progress. Findings 1 and 2 are fixed, with the proof shown above. The other findings will be updated the same way.
+In progress. Findings 1, 2, and 3 are fixed, with the proof shown above. The other findings will be updated the same way.
