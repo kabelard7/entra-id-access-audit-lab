@@ -1,8 +1,8 @@
 # Entra ID Access Audit and Remediation Lab
 
-**Status:** In progress. Audit complete, fixes underway.
+**Status:** Complete. All four findings fixed and verified.
 
-An access audit of a simulated 9-person company in Microsoft Entra ID. I compared an HR roster with the accounts, groups, and roles in Entra ID and found four access problems across onboarding, transfers, and offboarding.
+An access audit of a simulated 9-person company in Microsoft Entra ID. I compared an HR roster with the accounts, groups, and roles in Entra ID and found and fixed four access problems across onboarding, transfers, and offboarding.
 
 > **Simulated environment:** All employees are fictional. Accounts were created for this lab, and HR dates are simulated. Tenant details, object IDs, IP addresses, and locations are covered in the screenshots.
 
@@ -13,7 +13,8 @@ The company has no formal process for managing access when people join, change j
 ## Tools
 
 - Microsoft Entra admin center
-- Entra ID sign-in logs
+- Microsoft 365 admin center
+- Entra ID sign-in and audit logs
 - HR roster: [hr-roster.csv](hr-roster.csv)
 
 ## How I audited access
@@ -30,7 +31,7 @@ The company has no formal process for managing access when people join, change j
 | 1 | Former employee still has access | Dana Gram | Fixed |
 | 2 | Access kept after changing departments | Marcus Spear | Fixed |
 | 3 | Help desk technician is a Global Administrator | Priya Matthew | Fixed |
-| 4 | New hires have no accounts | Jordan Ellis, Sofia Martin | Fix pending |
+| 4 | New hires have no accounts | Jordan Ellis, Sofia Martin | Fixed |
 
 The HR roster:
 
@@ -108,6 +109,29 @@ HR shows Jordan (RI513777) and Sofia (RI314718) started on December 22, 2026. Ne
 ![Failed sign-in for Jordan](screenshots/before/08-jordan-no-account.png)
 ![Failed sign-in for Sofia](screenshots/before/09-sofia-no-account.png)
 
-## Fixes and proof
+**Fix:** Bulk created both accounts from a CSV file, added them to the Sales group, and assigned Jordan a license.
 
-In progress. Findings 1, 2, and 3 are fixed, with the proof shown above. The other findings will be updated the same way.
+**Proof:** Both users appear in the Sales group and signed in successfully. Jordan's audit log records the group and license changes.
+
+![Bulk operation results showing the successful upload](screenshots/after/26-bulk-create-results.png)
+![Jordan and Sofia are in the Sales group](screenshots/after/27-sales-group-new-hires.png)
+![Jordan has one group and one license](screenshots/after/28-jordan-group-and-license.png)
+![Successful sign-in for Jordan](screenshots/after/29-jordan-sign-in-success.png)
+![Successful sign-in for Sofia](screenshots/after/30-sofia-sign-in-success.png)
+![Audit log showing Jordan's group and license changes](screenshots/after/31-jordan-audit-log.png)
+
+## Results
+
+All four findings were fixed and verified with sign-in tests and audit logs.
+
+## Problems I ran into
+
+- **Weak passwords:** Some bulk create attempts failed, including one with a `WeakPasswordException`. I replaced the temporary passwords with long, random ones, and the next upload worked.
+- **File name:** The bulk import did not work when the file name did not end in `.csv`. I renamed the file with the correct extension and uploaded it again.
+
+## What I'd improve in a real company
+
+- Trigger access changes from HR updates, so transfers and departures aren't missed.
+- Schedule regular access reviews to catch privilege creep.
+- Use temporary admin access through Privileged Identity Management (PIM) instead of permanent roles.
+- Limit who can invite external users.
